@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/maps/MapDungeon.gd" id="1"]
+[ext_resource type="TileSet" path="res://scenes/world/FloorTileSet.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/world/Door.tscn" id="3"]
+
+[node name="MapDungeon" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Ground" type="TileMap" parent="."]
+tile_set = ExtResource("2")
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="SpawnFromTown" type="Marker2D" parent="."]
+position = Vector2(48, 144)
+
+[node name="DoorToTown" parent="." instance=ExtResource("3")]
+position = Vector2(16, 144)
+target_map = "town"
+target_spawn = "SpawnFromDungeon"
