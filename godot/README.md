@@ -87,6 +87,22 @@ To regenerate or tweak the music, see the synth script that produced it (composi
 key, tempo, chord progression, duty cycles — are all plain data at the top of `build_overworld()`/
 `build_battle()`).
 
+### Output device selection
+
+`autoload/AudioDevice.gd` runs first (before `Music`/`Sfx` start anything) and picks a working
+output device automatically: on boot it checks `AudioServer.get_output_device_list()`, prefers a
+device remembered from a previous run (saved in `user://audio_device.cfg`, a plain `ConfigFile` —
+INI format), and otherwise just verifies Godot's own default guess is actually in the enumerated
+list, forcing the first available device if not. No device-picker UI is needed — it's silent and
+automatic, and it re-saves whatever device it lands on so later runs stay consistent even if the
+list of devices changes (headphones unplugged, etc.).
+
+If you ever do hit total silence with no script errors anywhere, this is the first thing worth
+checking — either delete `user://audio_device.cfg` to force it to re-detect, or check Godot's
+Project Settings → Audio → Driver tab to confirm an output device is actually detected at all
+(some environments, like WSL or certain remote-desktop setups, have no real audio hardware for any
+app to use, Godot included).
+
 ## Verified in the real engine
 
 This was first built in a sandbox with no Godot binary available, so the `.tscn`/`.tres` files
