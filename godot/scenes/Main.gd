@@ -23,7 +23,12 @@ func _ready() -> void:
 
 
 func _on_map_transition_requested(map_id: String, spawn_point: String) -> void:
-	_load_map(map_id, spawn_point)
+	# Doors fire this from an Area2D.body_entered callback, which runs while
+	# the physics server is still flushing queries. Adding/removing the
+	# colliders of a whole new map synchronously at that point triggers
+	# "Can't change this state while flushing queries" errors, so defer the
+	# actual swap to the next idle frame.
+	_load_map.call_deferred(map_id, spawn_point)
 
 
 func _load_map(map_id: String, spawn_point: String) -> void:
