@@ -11,6 +11,7 @@ var is_moving := false
 var target_position := Vector2.ZERO
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var footstep_player: AudioStreamPlayer2D = $FootstepPlayer
 
 
 func _ready() -> void:
@@ -54,6 +55,7 @@ func _try_step(direction: Vector2) -> void:
 	if collision == null:
 		target_position = position + motion
 		is_moving = true
+		footstep_player.play()
 
 
 func _advance_towards_target(delta: float) -> void:

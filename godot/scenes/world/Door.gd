@@ -17,4 +17,5 @@ func _on_body_entered(body: Node2D) -> void:
 	if _triggered or not body.is_in_group("player"):
 		return
 	_triggered = true
+	Sfx.play_door_chime()
 	Events.map_transition_requested.emit(target_map, target_spawn)

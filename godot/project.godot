@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Events="*res://autoload/Events.gd"
+Music="*res://autoload/Music.tscn"
+Sfx="*res://autoload/Sfx.tscn"
 
 [display]
 

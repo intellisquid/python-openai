@@ -8,6 +8,11 @@ const MAPS := {
 	"dungeon": preload("res://scenes/maps/MapDungeon.tscn"),
 }
 
+const MUSIC_TRACKS := {
+	"town": "overworld",
+	"dungeon": "battle",
+}
+
 const STARTING_MAP := "town"
 const STARTING_SPAWN := "PlayerStart"
 
@@ -46,3 +51,6 @@ func _load_map(map_id: String, spawn_point: String) -> void:
 	if spawn:
 		player.global_position = spawn.global_position
 	player.reset_movement()
+
+	if MUSIC_TRACKS.has(map_id):
+		Music.play_track(MUSIC_TRACKS[map_id])

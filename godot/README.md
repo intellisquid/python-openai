@@ -66,17 +66,26 @@ godot/
 - **NPCs / encounters**: the door pattern (`Area2D` + a signal through `Events`) generalizes well
   to signs, NPC dialogue triggers, or random-encounter zones.
 
-## No audio yet
+## Audio
 
-There's no music or sound effects in this starter — none were ever added, so there's nothing to
-restore. The natural hook points, when you're ready:
+Original PSG/Famicom-style chiptune music and SFX, synthesized from scratch (square-wave voices
++ an LFSR noise channel) — not transcriptions of any existing game's soundtrack, just written in
+that general 8-bit idiom:
 
-- An `AudioStreamPlayer` autoload (e.g. `Music`) that each map's `_ready()` tells to crossfade to
-  a new track — fits the same pattern `Events`/`Main.gd` already use for map switching.
-- An `AudioStreamPlayer2D` on the `Player` for a footstep sound, fired from `_try_step()` in
-  `Player.gd` right where a step is accepted.
-- An `AudioStreamPlayer2D` on `Door.gd`, played in `_on_body_entered()` before the transition
-  fires.
+- `assets/audio/music_overworld.wav` (D major, 138 BPM) and `music_battle.wav` (E minor, 172
+  BPM, faster/buzzier) loop via the `Music` autoload (`autoload/Music.gd`/`.tscn`). `Main.gd`
+  tells it which track to play per map (`MUSIC_TRACKS` dict) right after loading one — town gets
+  the overworld theme, the dungeon gets the battle theme as a stand-in for real danger until
+  there's an actual encounter system.
+- `sfx_footstep.wav` plays from an `AudioStreamPlayer2D` on the `Player`, fired in
+  `_try_step()` each time a step is accepted.
+- `sfx_door.wav` plays through a small `Sfx` autoload (`autoload/Sfx.gd`/`.tscn`) rather than
+  from the `Door` node itself — the door gets freed moments after triggering a transition, so a
+  player parented to it would get cut off mid-chime.
+
+To regenerate or tweak the music, see the synth script that produced it (composition parameters —
+key, tempo, chord progression, duty cycles — are all plain data at the top of `build_overworld()`/
+`build_battle()`).
 
 ## Verified in the real engine
 
